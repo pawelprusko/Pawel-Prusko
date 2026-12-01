@@ -121,7 +121,7 @@ export default function Header({}: HeaderProps = {}) {
           <a
             href="/"
             onClick={handleGoHome}
-            className="font-heading font-bold text-xl md:text-2xl tracking-tight text-text-main/90 hover:text-text-main transition-colors cursor-pointer select-none leading-none inline-flex items-center"
+            className="font-heading font-bold text-xl md:text-2xl tracking-tight text-text-main/90 hover:text-text-main transition-colors cursor-pointer select-none leading-none inline-flex items-center whitespace-nowrap shrink-0"
           >
             Paweł Prusko
           </a>
@@ -131,27 +131,43 @@ export default function Header({}: HeaderProps = {}) {
             /* WARIANT A: STRONA GŁÓWNA */
             <div className="flex items-center">
               {/* DESKTOP (screens >= 1024px): nawigacja horyzontalna w font-heading */}
-              <nav className="hidden lg:flex items-center gap-8">
+              <nav className="hidden lg:flex items-center gap-4">
                 <a
                   href="/#bespoke-production"
                   onClick={(e) => handleScrollToAnchor('bespoke-production', e)}
-                  className="font-heading text-base md:text-[17px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap leading-none py-1"
+                  className="font-heading text-sm lg:text-[15px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 leading-none py-1"
                 >
                   Bespoke Production
                 </a>
 
                 <a
+                  href="/#human-presence"
+                  onClick={(e) => handleScrollToAnchor('human-presence', e)}
+                  className="font-heading text-sm lg:text-[15px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 leading-none py-1"
+                >
+                  Human Presence
+                </a>
+
+                <a
                   href="/#05-instant-culinary-studio"
                   onClick={(e) => handleScrollToAnchor('05-instant-culinary-studio', e)}
-                  className="font-heading text-base md:text-[17px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap leading-none py-1"
+                  className="font-heading text-sm lg:text-[15px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 leading-none py-1"
                 >
                   Instant Studio
                 </a>
 
                 <a
+                  href="/#06-instant-interior-studio"
+                  onClick={(e) => handleScrollToAnchor('06-instant-interior-studio', e)}
+                  className="font-heading text-sm lg:text-[15px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 leading-none py-1"
+                >
+                  Interior Studio
+                </a>
+
+                <a
                   href="/#articles"
                   onClick={(e) => handleScrollToAnchor('articles', e)}
-                  className="font-heading text-base md:text-[17px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap leading-none py-1"
+                  className="font-heading text-sm lg:text-[15px] tracking-tight text-text-main/80 hover:text-secondary transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 leading-none py-1"
                 >
                   Articles
                 </a>
@@ -207,60 +223,88 @@ export default function Header({}: HeaderProps = {}) {
           aria-modal="true"
           aria-label="Navigation Menu"
         >
-          {/* Nawigacja w stylu magazynowym (duża typografia serif, wiersz pod wierszem z numeracją 01, 02, 03, 04) */}
-          <nav className="flex flex-col gap-4 sm:gap-5 my-auto w-full max-w-xl mx-auto py-4">
+          {/* Nawigacja w stylu magazynowym (duża typografia serif, wiersz pod wierszem z numeracją 01 - 06) */}
+          <nav className="flex flex-col gap-3 sm:gap-4 my-auto w-full max-w-xl mx-auto py-4">
             {/* 01 / BESPOKE PRODUCTION */}
             <a
               href="/#bespoke-production"
               onClick={(e) => handleScrollToAnchor('bespoke-production', e)}
-              className="group flex items-baseline gap-3 sm:gap-4 py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
             >
               <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
                 01 /
               </span>
-              <span className="font-heading text-[23px] sm:text-[28px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
                 BESPOKE PRODUCTION
               </span>
             </a>
 
-            {/* 02 / INSTANT STUDIO */}
+            {/* 02 / HUMAN PRESENCE */}
             <a
-              href="/#05-instant-culinary-studio"
-              onClick={(e) => handleScrollToAnchor('05-instant-culinary-studio', e)}
-              className="group flex items-baseline gap-3 sm:gap-4 py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+              href="/#human-presence"
+              onClick={(e) => handleScrollToAnchor('human-presence', e)}
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
             >
               <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
                 02 /
               </span>
-              <span className="font-heading text-[23px] sm:text-[28px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
-                INSTANT STUDIO
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+                HUMAN PRESENCE
               </span>
             </a>
 
-            {/* 03 / ARTICLES */}
+            {/* 03 / INSTANT STUDIO */}
             <a
-              href="/#articles"
-              onClick={(e) => handleScrollToAnchor('articles', e)}
-              className="group flex items-baseline gap-3 sm:gap-4 py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+              href="/#05-instant-culinary-studio"
+              onClick={(e) => handleScrollToAnchor('05-instant-culinary-studio', e)}
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
             >
               <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
                 03 /
               </span>
-              <span className="font-heading text-[23px] sm:text-[28px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
-                ARTICLES
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+                INSTANT STUDIO
               </span>
             </a>
 
-            {/* 04 / DIRECT ACCESS */}
+            {/* 04 / INTERIOR STUDIO */}
             <a
-              href="/#direct-access"
-              onClick={(e) => handleScrollToAnchor('direct-access', e)}
-              className="group flex items-baseline gap-3 sm:gap-4 py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+              href="/#06-instant-interior-studio"
+              onClick={(e) => handleScrollToAnchor('06-instant-interior-studio', e)}
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
             >
               <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
                 04 /
               </span>
-              <span className="font-heading text-[23px] sm:text-[28px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+                INTERIOR STUDIO
+              </span>
+            </a>
+
+            {/* 05 / ARTICLES */}
+            <a
+              href="/#articles"
+              onClick={(e) => handleScrollToAnchor('articles', e)}
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+            >
+              <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
+                05 /
+              </span>
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
+                ARTICLES
+              </span>
+            </a>
+
+            {/* 06 / DIRECT ACCESS */}
+            <a
+              href="/#direct-access"
+              onClick={(e) => handleScrollToAnchor('direct-access', e)}
+              className="group flex items-baseline gap-3 sm:gap-4 py-1.5 sm:py-2 border-b border-text-darker/15 hover:border-secondary transition-colors text-left cursor-pointer w-full"
+            >
+              <span className="font-mono text-xs sm:text-sm tracking-widest text-text-muted/70 group-hover:text-secondary transition-colors flex-shrink-0">
+                06 /
+              </span>
+              <span className="font-heading text-[21px] sm:text-[26px] md:text-3xl text-text-main group-hover:text-secondary group-hover:translate-x-2 transition-all duration-300 tracking-tight whitespace-nowrap">
                 DIRECT ACCESS
               </span>
             </a>

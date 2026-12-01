@@ -17,7 +17,8 @@ export default function ScrollToTop() {
         const element =
           document.getElementById(cleanId) ||
           (cleanId === 'direct-access' ? document.getElementById('contact') : null) ||
-          (cleanId === 'instant-studio' ? document.getElementById('05-instant-culinary-studio') : null);
+          (cleanId === 'instant-studio' ? document.getElementById('05-instant-culinary-studio') : null) ||
+          (cleanId === 'instant-interior-studio' ? document.getElementById('06-instant-interior-studio') : null);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
           return true;

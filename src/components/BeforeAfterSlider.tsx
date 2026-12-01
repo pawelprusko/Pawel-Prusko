@@ -1,10 +1,12 @@
 import { useState, useRef, useCallback, type MouseEvent, type TouchEvent } from 'react';
 
 interface BeforeAfterSliderProps {
-  beforeSrc: string;
-  afterSrc: string;
+  beforeSrc?: string;
+  afterSrc?: string;
   beforeLabel?: string;
   afterLabel?: string;
+  beforePlaceholder?: string;
+  afterPlaceholder?: string;
 }
 
 export default function BeforeAfterSlider({
@@ -12,9 +14,13 @@ export default function BeforeAfterSlider({
   afterSrc,
   beforeLabel = 'RAW SHOT',
   afterLabel = 'INSTANT STUDIO',
+  beforePlaceholder = 'before.jpg',
+  afterPlaceholder = 'after.jpg',
 }: BeforeAfterSliderProps) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const [beforeLoaded, setBeforeLoaded] = useState(false);
+  const [afterLoaded, setAfterLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleMove = useCallback((clientX: number) => {
@@ -51,6 +57,9 @@ export default function BeforeAfterSlider({
     setIsDragging(false);
   };
 
+  const showAfterPlaceholder = !afterSrc || !afterLoaded;
+  const showBeforePlaceholder = !beforeSrc || !beforeLoaded;
+
   return (
     <div
       ref={containerRef}
@@ -64,9 +73,10 @@ export default function BeforeAfterSlider({
       onTouchMove={handleTouchMove}
       onTouchEnd={handleStopDragging}
       role="slider"
-      aria-valuenow={sliderPosition}
+      aria-valuenow={Math.round(sliderPosition)}
       aria-valuemin={0}
       aria-valuemax={100}
+      aria-label="Before and after comparison slider"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') {
@@ -76,13 +86,34 @@ export default function BeforeAfterSlider({
         }
       }}
     >
+      {/* After Placeholder (when file not yet placed) */}
+      {showAfterPlaceholder && (
+        <div className="absolute inset-0 bg-[#E4D8CE] border border-text-darker/20 flex items-center justify-end pointer-events-none">
+          <div className="w-1/2 px-4 flex flex-col items-center justify-center gap-2 text-center">
+            <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#A8845A]">
+              4 : 5 Editorial Frame
+            </span>
+            <span className="font-mono text-xs text-[#5C5A59] break-all">
+              {afterPlaceholder}
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* After Image (Full background) */}
-      <img
-        src={afterSrc}
-        alt={afterLabel}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        draggable={false}
-      />
+      {afterSrc && (
+        <img
+          src={afterSrc}
+          alt={afterLabel}
+          referrerPolicy="no-referrer"
+          onLoad={() => setAfterLoaded(true)}
+          onError={() => setAfterLoaded(false)}
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
+            afterLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+          draggable={false}
+        />
+      )}
 
       {/* Before Image (Clipped overlay) */}
       <div
@@ -91,12 +122,32 @@ export default function BeforeAfterSlider({
           clipPath: `inset(0 calc(100% - ${sliderPosition}%) 0 0)`,
         }}
       >
-        <img
-          src={beforeSrc}
-          alt={beforeLabel}
-          className="absolute inset-0 w-full h-full object-cover"
-          draggable={false}
-        />
+        {showBeforePlaceholder && (
+          <div className="absolute inset-0 bg-[#EFE6DD] border border-text-darker/20 flex items-center justify-start pointer-events-none">
+            <div className="w-1/2 px-4 flex flex-col items-center justify-center gap-2 text-center">
+              <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#5C5A59]/80">
+                4 : 5 Raw Reference
+              </span>
+              <span className="font-mono text-xs text-[#5C5A59] break-all">
+                {beforePlaceholder}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {beforeSrc && (
+          <img
+            src={beforeSrc}
+            alt={beforeLabel}
+            referrerPolicy="no-referrer"
+            onLoad={() => setBeforeLoaded(true)}
+            onError={() => setBeforeLoaded(false)}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+              beforeLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            draggable={false}
+          />
+        )}
       </div>
 
       {/* Badges / Labels */}

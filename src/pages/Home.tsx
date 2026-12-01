@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import SceneCard from '../components/SceneCard';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import HumanPresenceSection from '../components/HumanPresenceSection';
+import InstantInteriorSection from '../components/InstantInteriorSection';
 import DirectAccessSection from '../components/DirectAccessSection';
 import { getScenes, getArticles, formatArticleDate, type Scene, type Article } from '../lib/api';
 
@@ -389,13 +390,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Sekcja 06: The Engine */}
+        {/* Sekcja 06: Instant Interior Studio (Hospitality & Culinary Interior Elevation) */}
+        <InstantInteriorSection onDiscussClick={handleScrollToDirectAccess} />
+
+        {/* Sekcja 07: The Engine */}
         <section className="mb-24">
           <h2 className="text-xs font-mono font-semibold tracking-widest text-text-muted mb-6 uppercase">
-            06 / THE ENGINE
+            07 / THE ENGINE
           </h2>
           <p className="text-lg text-text-main font-sans mb-10 leading-relaxed max-w-2xl">
-            One proprietary visual engine powering both bespoke scene productions and Instant Culinary Studio dish elevations.
+            One proprietary visual engine powering bespoke scene productions, dish elevations, and hospitality space transformations.
           </p>
           <div className="flex flex-col gap-8 md:gap-12">
             {ENGINE_FEATURES.map((feat) => (
@@ -416,10 +420,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Sekcja 07: Articles & Perspectives */}
+        {/* Sekcja 08: Articles & Perspectives */}
         <section id="articles" className="mb-24 scroll-mt-24">
           <h2 className="text-xs font-mono font-semibold tracking-widest text-text-muted mb-6 uppercase">
-            07 / ARTICLES & PERSPECTIVES
+            08 / ARTICLES & PERSPECTIVES
           </h2>
           <p className="text-lg text-text-main font-sans mb-10 leading-relaxed max-w-2xl">
             Essays on AI culinary art direction and production economics.
@@ -486,8 +490,8 @@ export default function Home() {
           )}
         </section>
 
-        {/* Sekcja 08: Direct Access */}
-        <DirectAccessSection sectionNumber="08" />
+        {/* Sekcja 09: Direct Access */}
+        <DirectAccessSection sectionNumber="09" />
       </main>
 
       <Footer />
